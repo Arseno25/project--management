@@ -186,14 +186,13 @@ async fn validate_task(project: &Project, input: &TaskInput, editing: Option<u64
     if matches!((input.starts_on, input.due_on), (Some(start), Some(due)) if start > due) {
         return Err(invalid("due_on", "Tenggat harus pada atau setelah tanggal mulai.").into());
     }
-    if let Some(id) = input.assignee_id {
-        if !ProjectMember::query()
+    if let Some(id) = input.assignee_id
+        && !ProjectMember::query()
             .filter(ProjectMember::id.eq(id) & ProjectMember::project_id.eq(project.id))
             .exists()
             .await?
-        {
-            return Err(invalid("assignee_id", "Pilih PIC dari tim proyek ini.").into());
-        }
+    {
+        return Err(invalid("assignee_id", "Pilih PIC dari tim proyek ini.").into());
     }
     if let Some(id) = input.depends_on_id {
         let links = ProjectTask::query()
