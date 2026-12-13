@@ -27,6 +27,8 @@ test('imports separate PDF brief fields, preserves manual edits and ignores stal
 
     const file = page.getByLabel('Pilih PDF brief');
     const generate = page.getByRole('button', { name: 'Isi brief dengan AI', exact: true });
+    const scope = '- Katalog produk.\n- Pembayaran online di luar cakupan.';
+    const deliverables = '- Panduan admin.\n- Sesi pelatihan.';
     const upload = (name: string) =>
         file.setInputFiles({ name, mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7\nfixture') });
     const endpoint = '**/projects/brief-import';
@@ -50,8 +52,8 @@ test('imports separate PDF brief fields, preserves manual edits and ignores stal
             ? { brief: 'Hasil lama', scope: null, deliverables: null, references: null }
             : {
                   brief: 'Memudahkan pelanggan melihat katalog.',
-                  scope: 'Pembayaran online di luar cakupan.',
-                  deliverables: 'Panduan admin.',
+                  scope,
+                  deliverables,
                   references: null,
               };
         await route.fulfill({ json: draft }).catch((error) => {
@@ -71,20 +73,27 @@ test('imports separate PDF brief fields, preserves manual edits and ignores stal
         releaseCurrent();
 
         await expect(page.getByLabel('Brief dan tujuan')).toHaveValue('Memudahkan pelanggan melihat katalog.');
-        await expect(page.locator('#deliverables')).toHaveValue('Panduan admin.');
+        await expect(page.locator('#deliverables')).toHaveValue(deliverables);
         await expect(page.locator('#references')).toHaveValue('');
         await expect(page.locator('#scope')).toHaveValue('Ruang lingkup manual.');
-        await expect(page.getByText('Pembayaran online di luar cakupan.')).toBeVisible();
+        await expect(
+            page.getByRole('listitem').filter({ hasText: 'Pembayaran online di luar cakupan.' }),
+        ).toBeVisible();
         await page.getByRole('button', { name: 'Terapkan saran untuk Ruang lingkup' }).click();
-        await expect(page.locator('#scope')).toHaveValue('Pembayaran online di luar cakupan.');
+        await expect(page.locator('#scope')).toHaveValue(scope);
         releaseOld();
         await expect(page.getByLabel('Brief dan tujuan')).toHaveValue('Memudahkan pelanggan melihat katalog.');
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
         await page.getByRole('button', { name: 'Simpan proyek', exact: true }).click();
         await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
         await page.getByRole('tab', { name: 'Brief', exact: true }).click();
-        await expect(page.getByText('Panduan admin.', { exact: true })).toBeVisible();
-        await expect(page.getByText('Pembayaran online di luar cakupan.', { exact: true })).toBeVisible();
+        const brief = page.getByRole('tabpanel', { name: 'Brief', exact: true });
+        await expect(brief.getByRole('listitem')).toHaveText([
+            'Katalog produk.',
+            'Pembayaran online di luar cakupan.',
+            'Panduan admin.',
+            'Sesi pelatihan.',
+        ]);
     } finally {
         releaseCurrent();
         releaseOld();

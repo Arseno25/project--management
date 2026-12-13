@@ -13,6 +13,7 @@ import { SelectItem } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { BackLink, PageHeading, WorkspaceLayout } from '@/components/workspace-layout';
 import { ProjectBriefImport, type BriefDraft } from '@/projects/ProjectBriefImport';
+import { ProjectBriefText } from '@/projects/ProjectBriefText';
 import { ProjectDateField } from '@/projects/ProjectDateField';
 import { projectStatuses, projectsUrl, type Project } from '@/projects/project';
 
@@ -198,7 +199,8 @@ export default function Form({
                             <FormField key={key} name={key} label={t(label)} error={form.errors[key]}>
                                 <Textarea
                                     id={key}
-                                    rows={2}
+                                    rows={3}
+                                    className="min-h-24 leading-relaxed"
                                     placeholder={t(placeholder)}
                                     maxLength={key === 'references' ? 4000 : 5000}
                                     value={form.data[key]}
@@ -250,7 +252,7 @@ function BriefSuggestion({ label, text, onApply }: { label: string; text: string
         <Card className="gap-0 bg-muted/35 py-3">
             <CardContent className="grid gap-2 px-3">
                 <p className="text-sm font-semibold">{t('Saran AI')}</p>
-                <p className="text-sm wrap-anywhere whitespace-pre-wrap text-muted-foreground">{text}</p>
+                <ProjectBriefText text={text} />
                 <Button
                     type="button"
                     size="sm"

@@ -115,7 +115,7 @@ AI_RESPONSE_FORMAT=json_schema
 
 Isi API key dan ID model dari provider OpenAI-compatible yang kamu gunakan. Untuk provider yang mendukung JSON mode tanpa skema, set `AI_RESPONSE_FORMAT=json_object`. Server memanggil `/chat/completions` pada URL dasar itu. Beri reverse proxy waktu lebih dari 25 detik dan batas body multipart minimal 2 MiB ditambah 64 KiB.
 
-Buka **Projects → Create Project → Project Brief**, pilih PDF dengan teks yang bisa disalin, lalu klik **Isi brief dengan AI**. Batasnya 2 MiB dan 20 halaman. Server mengirim teks yang diekstrak ke provider. Hasil mengisi bagian yang kosong dan muncul sebagai saran untuk bagian yang sudah ditulis. Tinjau isi sebelum memilih **Simpan proyek**.
+Buka **Projects → Create Project → Project Brief**, pilih PDF dengan teks yang bisa disalin, lalu klik **Isi brief dengan AI**. Batasnya 2 MiB dan 20 halaman. Server mengirim teks yang diekstrak ke provider. Draf mengikuti bahasa utama teks PDF dan merangkum tujuan dalam paragraf, dengan ruang lingkup, deliverables, dan referensi sebagai daftar. Hasil mengisi bagian yang kosong dan muncul sebagai saran untuk bagian yang sudah ditulis. Tinjau isi sebelum memilih **Simpan proyek**.
 
 ## Pengingat pembayaran otomatis
 

@@ -23,6 +23,7 @@ import { BackLink, PageHeading, WorkspaceLayout } from '@/components/workspace-l
 import type { InvoiceSummary } from '@/invoices/invoice';
 import { Kanban } from '@/projects/Kanban';
 import { ProjectBilling } from '@/projects/ProjectBilling';
+import { ProjectBriefText } from '@/projects/ProjectBriefText';
 import { ProjectStatusBadge } from '@/projects/ProjectStatus';
 import { ProjectTeam } from '@/projects/ProjectTeam';
 import { TaskDialog, type TaskSelection } from '@/projects/TaskDialog';
@@ -198,9 +199,11 @@ export default function Show({
                 <TabsContent value="brief">
                     <Card>
                         <CardHeader>
-                            <CardTitle>{t('Brief dan ruang lingkup')}</CardTitle>
+                            <CardTitle>
+                                <h2>{t('Brief dan ruang lingkup')}</h2>
+                            </CardTitle>
                         </CardHeader>
-                        <CardContent className="grid gap-x-6 gap-y-4 @min-[42rem]/main:grid-cols-2">
+                        <CardContent className="grid gap-x-6 gap-y-5 @min-[42rem]/main:grid-cols-2">
                             {(
                                 [
                                     ['Brief dan tujuan', project.brief],
@@ -211,11 +214,12 @@ export default function Show({
                                     ['Batas revisi', project.revision_limit],
                                 ] as const
                             ).map(([label, content]) => (
-                                <div key={label}>
-                                    <h3 className="mb-1 text-sm font-semibold">{t(label)}</h3>
-                                    <p className="text-sm wrap-anywhere whitespace-pre-wrap text-muted-foreground">
-                                        {content ?? '—'}
-                                    </p>
+                                <div
+                                    key={label}
+                                    className="grid min-w-0 content-start gap-1.5 @min-[42rem]/main:first:col-span-2"
+                                >
+                                    <h3 className="text-sm font-semibold">{t(label)}</h3>
+                                    <ProjectBriefText text={content?.toString()} />
                                 </div>
                             ))}
                             {subscription && (

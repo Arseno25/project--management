@@ -19,22 +19,27 @@ fn configured() -> Application {
 }
 
 #[laravel::test(app = configured)]
-async fn generates_a_brief_without_creating_a_project(app: Application) -> laravel::Result<()> {
+async fn uses_the_pdf_language_with_an_english_workspace_without_creating_a_project(
+    app: Application,
+) -> laravel::Result<()> {
     let user = User::factory().create().await?;
     app.get("/projects/create")
         .acting_as(&user)
+        .cookie("ruang_situs_language", "en")
         .await
         .assert_inertia()
+        .equals("locale", "en")
         .equals("canImportBrief", true);
     let draft = json!({
-        "brief": "Make the catalogue accessible to customers.",
-        "scope": "Product catalogue. Online payments are outside scope.",
-        "deliverables": "Admin guide.",
+        "brief": "Memudahkan pelanggan melihat katalog produk.",
+        "scope": "- Katalog produk.\n- Pembayaran online di luar cakupan.",
+        "deliverables": "- Panduan admin.",
         "references": null,
     });
     let http = client::fake().with(ENDPOINT, client::response().json(completion(&draft)));
     app.post(PATH)
         .acting_as(&user)
+        .cookie("ruang_situs_language", "en")
         .header("Accept", "application/json")
         .attach("document", Attachment::from_data(PDF.to_vec(), "brief.pdf"))
         .await
@@ -43,10 +48,13 @@ async fn generates_a_brief_without_creating_a_project(app: Application) -> larav
         .assert_json(&draft);
     http.assert_sent_count(1).assert_sent(|request| {
         let body = request.json::<serde_json::Value>().unwrap();
-        body["messages"][1]["content"]
-            .as_str()
-            .unwrap()
-            .contains("panduan admin")
+        let system = body["messages"][0]["content"].as_str().unwrap();
+        system.contains("Write every field in the predominant language of the source PDF.")
+            && !system.contains("Write the summary in English")
+            && body["messages"][1]["content"]
+                .as_str()
+                .unwrap()
+                .contains("panduan admin")
     });
     app.assert_database_count("projects", 0).await;
     Ok(())
