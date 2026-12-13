@@ -1,0 +1,29 @@
+@container main (min-width: 47rem) {
+    .workspace-sticky-summary[data-fits='true'] {
+        position: sticky;
+        inset-block-start: 1.5rem;
+    }
+}
+
+@supports (container-type: scroll-state) {
+    .workspace-sticky-summary {
+        container-type: scroll-state;
+        container-name: sticky-summary;
+    }
+
+    .workspace-sticky-summary-content {
+        filter: drop-shadow(0 0 0 transparent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .workspace-sticky-summary-content {
+            transition: filter 180ms ease-out;
+        }
+    }
+
+    @container sticky-summary scroll-state(stuck: block-start) {
+        .workspace-sticky-summary-content {
+            filter: drop-shadow(0 8px 12px rgb(0 0 0 / 10%));
+        }
+    }
+}

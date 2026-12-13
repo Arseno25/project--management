@@ -1,0 +1,51 @@
+.summary-receipt {
+    --receipt-outline: color-mix(in srgb, var(--primary) 32%, var(--border));
+    --receipt-divider: color-mix(in srgb, var(--muted-foreground) 52%, var(--border));
+    --receipt-surface: color-mix(in srgb, var(--primary-subtle) 32%, var(--card));
+    --receipt-header-surface: color-mix(in srgb, var(--primary-subtle) 68%, var(--card));
+    --receipt-notch-mask: transparent 9px, black 9.75px;
+    --receipt-notch-outline: var(--receipt-outline) 10px, transparent 10.75px;
+    --receipt-scallop-mask: transparent 5px, black 5.75px;
+    --receipt-scallop-outline: var(--receipt-outline) 6px, transparent 6.75px;
+    --receipt-scallop-repeat: center bottom / 16px 100% repeat-x;
+    filter: drop-shadow(0 4px 8px rgb(0 0 0 / 5%));
+}
+
+.summary-receipt-header::before,
+.summary-receipt-body::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 1px solid var(--receipt-outline);
+    background-origin: border-box;
+    pointer-events: none;
+    content: '';
+}
+
+.summary-receipt-header::before {
+    border-bottom: 0;
+    border-radius: calc(var(--radius) + 4px) calc(var(--radius) + 4px) 0 0;
+    background-color: var(--receipt-header-surface);
+    background-image:
+        radial-gradient(circle at bottom left, var(--receipt-notch-outline)),
+        radial-gradient(circle at bottom right, var(--receipt-notch-outline));
+    mask:
+        radial-gradient(circle at bottom left, var(--receipt-notch-mask)),
+        radial-gradient(circle at bottom right, var(--receipt-notch-mask));
+    mask-composite: intersect;
+}
+
+.summary-receipt-body::before {
+    border-top: 0;
+    /* The mask trims these radial layers into outlines along the cut edges. */
+    background:
+        radial-gradient(circle at top left, var(--receipt-notch-outline)) border-box,
+        radial-gradient(circle at top right, var(--receipt-notch-outline)) border-box,
+        radial-gradient(circle at center bottom, var(--receipt-scallop-outline)) var(--receipt-scallop-repeat)
+            border-box var(--receipt-surface);
+    mask:
+        radial-gradient(circle at top left, var(--receipt-notch-mask)),
+        radial-gradient(circle at top right, var(--receipt-notch-mask)),
+        radial-gradient(circle at center bottom, var(--receipt-scallop-mask)) var(--receipt-scallop-repeat);
+    mask-composite: intersect;
+}

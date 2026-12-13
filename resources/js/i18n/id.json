@@ -1,0 +1,18 @@
+{
+    "Clients": "Klien",
+    "Close": "Tutup",
+    "Displays the mobile sidebar.": "Menampilkan sidebar di perangkat seluler.",
+    "Forbidden": "Akses ditolak",
+    "Invoices": "Invoice",
+    "More": "Lainnya",
+    "Page Expired": "Halaman kedaluwarsa",
+    "Server Error": "Terjadi kesalahan pada server",
+    "Service Unavailable": "Layanan tidak tersedia",
+    "The email field is required.": "Email wajib diisi.",
+    "The email field must be a valid email address.": "Masukkan alamat email yang valid.",
+    "The given data was invalid.": "Periksa kembali data yang dimasukkan.",
+    "The password field is required.": "Kata sandi wajib diisi.",
+    "These credentials do not match our records.": "Email atau kata sandi tidak sesuai.",
+    "Toggle Sidebar": "Buka atau tutup sidebar",
+    "Too Many Requests": "Terlalu banyak permintaan"
+}

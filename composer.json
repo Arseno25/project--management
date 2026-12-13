@@ -1,0 +1,17 @@
+{
+    "name": "ruang-situs/invoice-tests",
+    "description": "Pest HTTP tests for the Ruang Situs invoice workspace",
+    "license": "MIT",
+    "require-dev": {
+        "pestphp/pest": "^4.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "pest"
+    }
+}
